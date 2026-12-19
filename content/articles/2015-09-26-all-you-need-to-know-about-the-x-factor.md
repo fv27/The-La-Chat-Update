@@ -1,0 +1,33 @@
+---
+title: "All you need to know about The X Factor."
+date: 2015-09-26
+writers: []
+sections:
+  - archive
+summary: "X Factor season is finally back."
+photo: "/media/articles/2015-09-26-all-you-need-to-know-about-the-x-factor.webp"
+original: "https://thelachatupdate.com/2015/09/26/all-you-need-to-know-about-the-x-factor/"
+---
+
+<p>Aired annually from August/September to December, this widely popular TV show aims to find new vocal talent that could be star potential. The final winner will win a £1 million recording contract with Syco Music (in association with Sony music). Originally created by Simon Cowell, the show consists of three other judges. This year ; Rita Ora, Nick Grimshaw and Cheryl Fernandez-Versini. August 29th marked the first airing of the show’s twelfth series.</p>
+<figure aria-describedby="caption-attachment-1652" class="wp-caption aligncenter" id="attachment_1652"><a href="https://i0.wp.com/thelachatupdate.com/wp-content/uploads/2015/09/x_factor_comp-e1434441217953.jpg?ssl=1" rel="noopener" target="_blank"><img alt="This year's judges. Left to right : Nick Grimshaw, Rita Ora, Cheryl Fernandez-Versini and Simon Cowell." class="size-medium wp-image-1652" loading="lazy" src="https://thelachatupdate.com/wp-content/uploads/2015/09/x_factor_comp-e1434441217953.jpg"/></a><figcaption class="wp-caption-text" id="caption-attachment-1652">This year’s judges.<br/>Left to right : Nick Grimshaw, Rita Ora, Cheryl Fernandez-Versini and Simon Cowell.</figcaption></figure>
+<p>In essence, the show kicks off with the live auditions in different cities in the UK. This year, producers visited Dublin, Newcastle, Leeds, Birmingham, Glasgow, Liverpool, Cardiff, Manchester and of course, the renowned Wembley Arena in London. At the live auditions, participants perform a chosen song in front of the four judges and if they’re lucky and good enough to get four yeses, they can continue on into the competition and follow up to the next stage which is bootcamp.</p>
+<p>
+<div class="jetpack-video-wrapper"><span class="embed-youtube"><iframe allowfullscreen="true" class="youtube-player" height="642" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-presentation allow-popups-to-escape-sandbox" src="https://www.youtube.com/embed/T3axEkB_vF0?version=3&amp;rel=1&amp;showsearch=0&amp;showinfo=1&amp;iv_load_policy=1&amp;fs=1&amp;hl=en-US&amp;autohide=2&amp;wmode=transparent" title="YouTube video player" width="1140"></iframe></span></div>
+</p>
+<p>During the phase of bootcamp, all candidates are put into groups of different categories (There are four categories; Over 25s, Girls, Boys and Groups) and asked to perform a song together in front of the judges. After having heard all the groups, the judges then decide who, out of those groups, will be granted a chance to the second phase of bootcamp (the Solo performances) and who will be eliminated from the show. Once a number of participants have been eliminated from the first phase of bootcamp, the rest have to perform as solo acts in front the judges anew. This is the second phase of bootcamp which will decide who goes on to face the next stage : the six-seat challenge.</p>
+<p>In this challenge, participants from each category perform a song to the judges and the corresponding judge to the performing category (Cheryl: Groups, Rita: Girls, Simon: Over 25s and Nick: Boys) has to decide whether or not to provide a seat for that person. If all six seats have been taken and the judge wants to provide a seat for another high-potential participant, the judge needs to choose a participant that already has a seat to give it up for the other participant.</p>
+<p>The final stage before the live shows is the Judges Houses. All the acts that have succeeded through bootcamp and the six chair challenge now have to present the best they can do within their category at their judge’s house. Each judge will have to choose a restricted number of contestants that they will bring through to the live shows.</p>
+<p>Lastly, the live shows take place each week as every contestant competes against one another in order for a place in the finale. The theme for the song choices vary weekly and the mentors and their contestants work together to piece a performance. Public votes decide who stays in the show and who is to be eliminated based on these performances. The live performances usually take place on Saturdays and the Results show on Sundays. Once the show has two final competitors left, it’s time for the grande finale.</p>
+<p>Normally, the live grande finale consists of a number of celebrity performances and the final showdown. The winner is revealed, live, the next day based on the public voting.</p>
+<figure aria-describedby="caption-attachment-1651" class="wp-caption aligncenter" id="attachment_1651"><a href="https://i0.wp.com/thelachatupdate.com/wp-content/uploads/2015/09/onedirection.jpg?ssl=1" rel="noopener" target="_blank"><img alt="One Direction at the Live shows - 2010" class="wp-image-1651" loading="lazy" src="https://thelachatupdate.com/wp-content/uploads/2015/09/onedirection.jpg"/></a><figcaption class="wp-caption-text" id="caption-attachment-1651">One Direction at the Live shows – 2010</figcaption></figure>
+<p>Many popular artists’ have the X Factor as their roots. You might have heard of One Direction, Little Mix, Cher Lloyd, Leona Lewis and Olly Murs. They were all contestants on this show. Not all of them won the show but they’ve used the show as a platform and starting point for their careers. Proving that sometimes in life you have to take chances,  put yourself out there and expect the unexpected, the show is a great source of TV show addiction and resourceful wisdom.</p>
+<p>You can watch it Saturdays and Sundays at 8/9 PM on ITV.</p>
+<p>For more information:</p>
+<p><a href="http://www.itv.com/xfactor" rel="noopener" target="_blank">the x factor website</a></p>
+<p><a href="https://instagram.com/thexfactoruk/" rel="noopener" target="_blank">the x factor instagram page</a></p>
+<p><a href="https://www.facebook.com/TheXFactor" rel="noopener" target="_blank">the x factor Facebook page</a></p>
+<p><a href="https://www.youtube.com/user/TheXFactorUK" rel="noopener" target="_blank">the x factor’s youtube </a><a href="https://thelachatupdate.com/wp-content/uploads/2015/09/xf2015large1.jpg" rel="noopener" target="_blank"><br/>
+</a></p>
+<hr/>
+<p><i><span>The information presented in this article does not necessarily reflect the views or beliefs of The Update. We are reporting either the facts or opinions held by third parties related to the subject of the article. </span></i></p>

@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<!-- 
+  THE UPDATE: La Châtaigneraie's online newspaper
+  ================================================
+  The whole website lives in this one file:
+    1. <head>   : page settings, fonts and all the CSS (the look of the site)
+    2. <body>   : the fixed parts of the page (header, footer, search box)
+    3. <script> : the JavaScript that builds the articles, the section pages,
+                  the carousel, search, the night sky and the heat cursor
+  The only other file is img/ecolint.png (the school logo).
+ -->
+<html lang="en">
+<head>
+<!-- utf-8 lets the page show accents like the â in Châtaigneraie -->
+<meta charset="utf-8">
+<!-- viewport: makes the page fit phone screens instead of showing a tiny desktop version -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Update</title>
+<meta name="claude:search" content="The online student newspaper of La Châtaigneraie, with every article since 2015. Read news, reviews, poems and columns, browse by section or year, and click a writer to see everything they wrote. A white newspaper front page in navy and green.">
+<!-- The little picture in the browser tab (favicon) is the Ecolint logo -->
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<!-- Fonts come from Google Fonts. "preconnect" opens the connection early so they load faster.
+     Libre Caslon Display = the big masthead and section titles (classic newspaper serif)
+     Libre Caslon Text    = headlines and italic text
+     Instrument Sans      = small labels, menus and body text (clean and easy to read) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+/* 
+  COLOURS
+  All colours are stored once as "CSS variables" (the --names) so the whole site
+  can be recoloured by changing one line. var(--ink) means "use the ink colour".
+    --paper  white background        --ink   navy text (school colour)
+    --ink2   softer navy for text    --muted grey for dates and authors
+    --line   light grey divider      --green dark green accent (school colour)
+    --gsoft  very pale green         --spark bright green for keyboard focus
+ */
+:root{color-scheme:light;--paper:#fff;--ink:#0b1f44;--ink2:#3d4a63;--muted:#6b7590;--line:#e3e6ee;--green:#1d5c36;--gsoft:#eef5f0;--spark:#5cbe46}
+/* box-sizing makes width include padding and borders, so boxes are the size you set */
+*{box-sizing:border-box}
+/* smooth scrolling for links like "back to top"; overflow-x:clip stops the page wobbling sideways on phones */
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+/* links look like normal text (no blue underline); the hover effects below add the style */
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+button,input{font:inherit;color:inherit}
+/* all headings use the newspaper serif. text-wrap:balance evens out the line lengths of long titles */
+h1,h2,h3{font-family:'Libre Caslon Text',Georgia,serif;font-weight:700;line-height:1.18;margin:0;text-wrap:balance;letter-spacing:-.005em}
+/* .wrap keeps content centred and no wider than 1200px, with space on the sides */
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+/* .kick is the small green capital label above a headline, e.g. "NEWS" (newspapers call it a kicker) */
+.kick{font-size:11.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--green)}
+/* .by is the grey byline: date and author */
+.by{font-size:13px;color:var(--muted)}
+/* a green outline shows which link is selected when someone uses the keyboard (Tab key) instead of a mouse */
+:focus-visible{outline:2px solid var(--spark);outline-offset:3px}
+
+/* masthead */
+.mast{padding-top:22px;text-align:center;position:relative;z-index:10}
+/* The masthead row is a 3-column grid: [logo + date] [The Update] [search + Follow].
+   "1fr auto 1fr" keeps the title perfectly centred because both sides get equal space. */
+.mrow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}
+.date{justify-self:start;text-align:left;font-size:13px;line-height:1.4}
+.date{display:flex;align-items:center;gap:12px}
+/* Ecolint logo next to the date; it tilts slightly when hovered */
+.elogo{width:46px;height:46px;border-radius:8px;flex:none;transition:transform .3s}
+.elogo:hover{transform:rotate(-6deg) scale(1.06)}
+.date b{display:block;font-weight:600}
+.date span{color:var(--muted)}
+.act{justify-self:end;display:flex;gap:10px;align-items:center}
+/* .sbtn = the round search button */
+.sbtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;transition:.2s}
+.sbtn:hover{border-color:var(--ink)}
+/* The big "The Update" title. clamp(44px, 7.4vw, 92px) means: grow with the screen width
+   (7.4% of it) but never smaller than 44px or bigger than 92px. */
+.title{font:400 clamp(44px,7.4vw,92px)/1 'Libre Caslon Display',Georgia,serif;letter-spacing:-.01em;white-space:nowrap}
+/* each letter is its own <span> so they can drop in one after another (see the "drop" animation) */
+.title span{display:inline-block;animation:drop .8s cubic-bezier(.2,.8,.2,1) both}
+/* the italic tagline under the title, faded in half a second after the page loads */
+.tag{font:italic 16px 'Libre Caslon Text',Georgia,serif;color:var(--ink2);margin-top:8px;animation:fade .8s .5s both}
+/* MAIN MENU
+   Flexbox lays the section links in a centred row. Each link has an ::after line
+   underneath, squashed to width 0 (scaleX(0)); on hover it grows to full width. */
+nav.main{margin-top:20px;border-top:1px solid var(--line)}
+.menu{list-style:none;margin:0;padding:0;display:flex;justify-content:center;flex-wrap:wrap}
+.menu>li{position:relative}
+.menu>li>a{display:flex;align-items:center;gap:5px;padding:12px 14px;font-size:14px;font-weight:500;position:relative;transition:color .2s}
+.menu>li>a::after{content:"";position:absolute;left:14px;right:14px;bottom:6px;height:2px;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.menu>li:hover>a::after,.menu>li>a.on::after{transform:scaleX(1)}
+.menu>li:hover>a{color:var(--green)}
+/* the small arrow next to menus that have sub-sections flips upside down on hover */
+.menu svg{width:9px;transition:transform .2s}
+.menu>li:hover svg{transform:rotate(180deg)}
+/* DROPDOWN MENUS (e.g. News > Local / Global)
+   Hidden by default (opacity 0, visibility hidden, nudged up 6px).
+   When you hover the parent link it fades in and slides into place. */
+.sub{position:absolute;top:100%;left:50%;min-width:210px;list-style:none;margin:0;padding:8px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 18px 40px -18px rgba(11,31,68,.3);opacity:0;visibility:hidden;transform:translate(-50%,-6px);transition:.2s;text-align:left;z-index:30}
+/* the last two dropdowns open to the left so they don't go off the right edge of the screen */
+.menu>li:nth-last-child(-n+2)>.sub{left:auto;right:0;transform:translateY(-6px)}
+.menu>li:nth-last-child(-n+2):hover>.sub,.menu>li:nth-last-child(-n+2):focus-within>.sub{transform:none}
+.menu>li:hover>.sub,.menu>li:focus-within>.sub{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.sub a{display:block;padding:8px 12px;border-radius:5px;font-size:14px;transition:.15s}
+.sub a:hover{background:var(--gsoft);color:var(--green)}
+/* the double line under the menu, like a printed newspaper. It "draws" outwards from the centre on load */
+.rule2{height:5px;border-top:1px solid var(--ink);border-bottom:3px solid var(--ink);transform-origin:center;animation:draw 1s .2s cubic-bezier(.6,0,.2,1) both}
+
+/* STICKY BAR
+   A slim copy of the header that stays at the top of the screen. It starts hidden above
+   the screen (translateY(-105%)) and slides down when JavaScript adds the class "show"
+   after you scroll 230px. backdrop-filter blurs whatever is behind it. */
+.slim{position:fixed;inset:0 0 auto;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transform:translateY(-105%);transition:transform .35s}
+.slim.show{transform:none}
+.slim .wrap{display:flex;align-items:center;gap:22px;height:54px}
+.slim b{font:400 26px 'Libre Caslon Display',serif;white-space:nowrap}
+.slim nav{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;min-width:0;margin-left:auto;font-size:13.5px;font-weight:500}
+.slim nav a{white-space:nowrap;color:var(--ink2);transition:color .2s}.slim nav a:hover{color:var(--green)}
+/* the green reading-progress line under the sticky bar; JavaScript sets its width as you scroll */
+.prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--green);width:0}
+
+/* FRONT PAGE: LEAD STORIES
+   (.lead/.c1/.c2/.c3 and .side are from an earlier 3-column layout; the current
+   home page uses .lead2 further down, but these styles are kept for the headline blocks.) */
+.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);margin-top:26px}
+.lead>div{padding:0 22px}
+.lead>div:first-child{padding-left:0}.lead>div:last-child{padding-right:0}
+.lead>div+div{border-left:1px solid var(--line)}
+/* .hl = a headline block: kicker, title, short summary, author, with a divider line underneath */
+.hl{display:block;padding:0 0 18px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.hl:last-child{border:0;margin:0}
+.hl h3{font-size:19px;margin:6px 0 8px;transition:color .2s}
+.hl p{margin:0 0 8px;font-size:14.5px;color:var(--ink2)}
+.hl:hover h3,.side a:hover h3{color:var(--green)}
+/* .big = the large featured story in the carousel. aspect-ratio 3/2 keeps the image box the same shape on every screen */
+.big{display:block}
+.big .ph{overflow:hidden;aspect-ratio:3/2}
+/* kb = a slow "Ken Burns" zoom on the featured photo; it pauses while you hover */
+.big img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1);animation:kb 18s ease-in-out infinite alternate}
+.big:hover img{animation-play-state:paused}
+.big h2{font-size:clamp(28px,3.2vw,40px);margin:14px 0 10px;transition:color .2s}
+.big:hover h2{color:var(--green)}
+.big p{margin:0 0 10px;color:var(--ink2);font-size:16.5px}
+.side a{display:block;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.side a:last-child{border:0;margin:0}
+.side .ph{overflow:hidden;aspect-ratio:3/2;margin-bottom:10px}
+.side img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.side a:hover img,.card:hover img{transform:scale(1.05)}
+.side h3{font-size:17px;margin:4px 0 6px;transition:color .2s}
+
+/* .sh = section heading ("Latest stories") with a thick navy line above it */
+.sh{display:flex;align-items:end;justify-content:space-between;gap:16px;border-top:3px solid var(--ink);margin-top:56px;padding-top:12px}
+.sh h2{font:400 clamp(30px,3.6vw,40px)/1.1 'Libre Caslon Display',serif}
+/* CATEGORY CHIPS (All / News / Features ...)
+   A row of rounded buttons. On small screens the row scrolls sideways instead of wrapping.
+   The selected chip gets the class "on" and turns navy. */
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:16px 0 4px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 15px;font-size:13.5px;font-weight:500;color:var(--ink2);cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* STORY GRID
+   3 equal columns on computers, 2 on tablets and 1 on phones (see the @media rules at the end).
+   minmax(0,1fr) stops long words from stretching a column. */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 28px;margin-top:22px}
+/* Each story card starts invisible and 24px lower. When it scrolls into view JavaScript
+   adds the class "in" and it fades up into place. --dl is a small delay so cards in the
+   same row appear one after another instead of all at once. */
+.card{display:block;opacity:0;transform:translateY(24px);transition:opacity .6s var(--dl,0s),transform .6s var(--dl,0s) cubic-bezier(.2,.8,.2,1)}
+.card.in{opacity:1;transform:none}
+.card .ph{overflow:hidden;aspect-ratio:3/2;margin-bottom:14px}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+/* Headline hover underline: a green line drawn as a background image that is 0% wide,
+   growing to 100% on hover. This works even when the title wraps onto two lines. */
+.card h3{font-size:20px;margin:6px 0 8px;background:linear-gradient(var(--green),var(--green)) 0 100%/0 1.5px no-repeat;display:inline;transition:background-size .35s,color .2s}
+.card:hover h3{background-size:100% 1.5px;color:var(--green)}
+.card p{margin:10px 0 8px;font-size:14.5px;color:var(--ink2)}
+/* .card.txt = a story without a photo: navy line on top and a big green quotation mark instead */
+.card.txt{border-top:3px solid var(--ink);padding-top:16px}
+.card.txt h3{font-size:24px}
+.card.txt .q{font:400 60px/0.6 'Libre Caslon Display',serif;color:var(--green);display:block;margin:18px 0 4px}
+/* the "Older posts" button that loads more stories */
+.more{display:block;margin:40px auto 0;border:1px solid var(--ink);background:#fff;border-radius:4px;padding:12px 28px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:.2s}
+.more:hover{background:var(--ink);color:#fff}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
+
+/* the big centred title at the top of a section page, e.g. "Critics' Corner" */
+.ch{text-align:center;padding:40px 0 8px}
+.ch .kick{display:block;margin-bottom:8px}
+.ch h1{font:400 clamp(40px,6vw,64px)/1.05 'Libre Caslon Display',serif}
+.ch p{color:var(--muted);margin:10px 0 0}
+
+/* UNDER THE NIGHT SKY
+   A canvas element fills the whole section behind the text; JavaScript draws twinkling
+   stars and a shooting star on it. The content sits on top in a 3-column grid:
+   [text] [moon drawing] [list of columns]. */
+.night{position:relative;overflow:hidden;margin-top:64px;border-top:3px solid var(--ink);border-bottom:1px solid var(--line);padding:46px 0}
+.night canvas{position:absolute;inset:0;width:100%;height:100%}
+.night .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 260px minmax(0,1fr);gap:40px;align-items:center}
+.night h2{font:400 clamp(32px,4vw,48px)/1.05 'Libre Caslon Display',serif;margin:8px 0 12px}
+.night h2 em{color:var(--green)}
+.night p{margin:0;color:var(--ink2)}
+/* the moon is an SVG line drawing that gently floats up and down and tilts */
+.moon{width:220px;height:220px;justify-self:center;animation:float 7s ease-in-out infinite}
+.moon circle,.moon path{fill:none;stroke:var(--ink);stroke-width:1.4}
+.moon .sh2{fill:var(--ink);stroke:none;opacity:.07}
+/* column links slide right slightly and turn green on hover */
+.nl a{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line);font:400 16px 'Libre Caslon Text',serif;transition:padding .25s,color .2s;background:rgba(255,255,255,.7)}
+.nl a:hover{padding-left:8px;color:var(--green)}
+.nl small{font:13px 'Instrument Sans',sans-serif;color:var(--muted);white-space:nowrap}
+
+/* FOOTER
+   Three columns: [The Update + address] [section links] [follow by email].
+   border-top:5px double draws the newspaper-style double line. */
+footer{margin-top:72px;border-top:5px double var(--ink);padding:40px 0 30px}
+.fg{display:grid;grid-template-columns:1.3fr 1fr 1.3fr;gap:44px}
+.fm{font:400 40px/1 'Libre Caslon Display',serif}
+footer h4{font-size:11.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--green);margin:0 0 12px}
+footer p{margin:8px 0;font-size:14px;color:var(--ink2)}
+/* the section links are split into two columns automatically with CSS columns */
+.fs{columns:2;font-size:14px;line-height:2}
+.fs a:hover{color:var(--green)}
+.eco{display:flex;align-items:center;gap:12px;margin-top:16px}
+.eco img{width:40px;height:40px;border-radius:6px}
+.fb{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);margin-top:36px;padding-top:18px;font-size:13px;color:var(--muted)}
+
+/* SEARCH OVERLAY
+   A white layer that covers the whole screen when you press the search button or "/".
+   Hidden with display:none until JavaScript adds the class "open". */
+.so{position:fixed;inset:0;z-index:60;background:rgba(255,255,255,.97);display:none;padding:12vh 24px 24px}
+.so.open{display:block;animation:fade .2s both}
+.so .box{max-width:720px;margin:0 auto}
+.so input{width:100%;border:0;border-bottom:2px solid var(--ink);outline:0;font:400 clamp(26px,4vw,40px) 'Libre Caslon Text',serif;padding:10px 0;background:none}
+.so .res{margin-top:18px;max-height:60vh;overflow:auto}
+.so .res a{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font:400 18px 'Libre Caslon Text',serif;transition:color .2s,padding .2s}
+.so .res a:hover,.so .res a.hi{color:var(--green);padding-left:6px}
+.so .res small{font:13px 'Instrument Sans',sans-serif;color:var(--muted);white-space:nowrap}
+.so .x{position:absolute;top:22px;right:24px}
+
+
+/* FEATURED CAROUSEL (rotating top stories)
+   All three stories are in the page, but only the one with class "on" is shown.
+   Every 7 seconds JavaScript moves "on" to the next one. The dots underneath show which
+   story you are on; the green bar inside the active dot fills up over 7 seconds (the
+   "tick" animation) like a timer. It pauses while the mouse is over the carousel. */
+.car{position:relative}
+.car .sl{display:none}
+.car .sl.on{display:block;animation:cf .7s both}
+.cnav{display:flex;align-items:center;gap:10px;margin-top:14px}
+.dots{display:flex;gap:6px}
+.dots button{width:26px;height:3px;border:0;padding:0;background:var(--line);cursor:pointer;position:relative;overflow:hidden}
+.dots button.on::after{content:"";position:absolute;inset:0;background:var(--green);transform-origin:left;animation:tick 7s linear both}
+.car.paused .dots button.on::after{animation-play-state:paused}
+.arw{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;transition:.2s}
+.arw:hover{border-color:var(--ink)}
+.cnav .arw:first-of-type{margin-left:auto}
+@keyframes cf{from{opacity:0;transform:translateY(8px)}}
+@keyframes tick{from{transform:scaleX(0)}}
+
+/* CRITICS' CORNER ROW and SPOTLIGHT / LITTLE CHESTNUTS blocks
+   (styles kept for when real articles are added; not shown on the home page right now) */
+.crit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:20px;border-top:1px solid var(--line)}
+.crit a{display:block;padding:22px 24px 24px;border-bottom:1px solid var(--line);transition:background .25s}
+.crit a:nth-child(3n+1){padding-left:0}.crit a:nth-child(3n){padding-right:0}
+.crit a:not(:nth-child(3n)){border-right:1px solid var(--line)}
+.crit a:hover{background:var(--gsoft)}
+.crit a:nth-child(3n+1):hover{box-shadow:-24px 0 0 var(--gsoft)}
+.crit .q{font:400 64px/.55 'Libre Caslon Display',serif;color:var(--green);display:block;margin:14px 0 8px;transition:transform .3s}
+.crit a:hover .q{transform:translateX(6px)}
+.crit h3{font-size:20px;margin-bottom:8px}
+.crit p{margin:0 0 10px;font-size:14.5px;color:var(--ink2)}
+
+/* spotlight + chestnuts */
+.duo{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:44px;margin-top:56px}
+.spot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;border-top:3px solid var(--ink);padding-top:18px}
+.spot .ph{overflow:hidden;aspect-ratio:4/5}
+.spot img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.spot:hover img{transform:scale(1.05)}
+.spot h2{font:400 clamp(30px,3.2vw,40px)/1.08 'Libre Caslon Display',serif;margin:8px 0 12px}
+.spot p{color:var(--ink2);margin:0 0 12px}
+.spot .go{font-size:14px;font-weight:600;color:var(--green);display:inline-flex;gap:6px;transition:gap .25s}
+.spot:hover .go{gap:12px}
+.nuts{background:var(--gsoft);padding:22px 26px 14px;border-top:3px solid var(--green)}
+.nuts h2{font:400 32px/1.1 'Libre Caslon Display',serif;margin:6px 0 4px}
+.nuts>p{margin:0 0 12px;color:var(--ink2);font-size:14.5px}
+.nuts ol{list-style:none;margin:0;padding:0;counter-reset:n}
+.nuts li a{display:grid;grid-template-columns:34px 1fr;gap:6px;padding:12px 0;border-top:1px solid rgba(29,92,54,.18);transition:padding .25s}
+.nuts li a::before{counter-increment:n;content:counter(n,decimal-leading-zero);font:500 12px 'Instrument Sans',sans-serif;color:var(--green);padding-top:5px}
+.nuts li a:hover{padding-left:6px}
+.nuts b{font:italic 400 18px/1.3 'Libre Caslon Text',serif;display:block}
+.nuts li a:hover b{color:var(--green)}
+.nuts small{font-size:12.5px;color:var(--muted)}
+
+/* the round "back to top" button; appears after scrolling down 900px */
+.totop{position:fixed;right:20px;bottom:20px;z-index:35;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;box-shadow:0 10px 24px -12px rgba(11,31,68,.35);display:grid;place-items:center;cursor:pointer;opacity:0;transform:translateY(16px);transition:.3s}
+.totop.show{opacity:1;transform:none}
+.totop:hover{border-color:var(--green);color:var(--green)}
+@media (max-width:980px){.duo{grid-template-columns:minmax(0,1fr)}.crit{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .crit a{padding:20px!important;border-right:0!important}.crit a:nth-child(odd){border-right:1px solid var(--line)!important;padding-left:0!important}.crit a:nth-child(even){padding-right:0!important}}
+@media (max-width:640px){.crit{grid-template-columns:minmax(0,1fr)}.crit a,.crit a:nth-child(odd){padding:18px 0!important;border-right:0!important}.spot{grid-template-columns:minmax(0,1fr)}.spot .ph{aspect-ratio:3/2}.nuts{padding:18px 18px 8px}}
+
+
+/* IMAGE PLACEHOLDER
+   A grey box with a small picture icon, used until the real photos are added.
+   The icon is an SVG written directly into the CSS (a "data URI"), so no extra file is needed. */
+.ip{display:block;width:100%;height:100%;background:#f1f3f7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 24 24' fill='none' stroke='%23a3abbd' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Ccircle cx='9' cy='10' r='2'/%3E%3Cpath d='m21 16-5-5-9 9'/%3E%3C/svg%3E") center/40px no-repeat;transition:transform .7s,background-color .3s}
+a:hover .ip{background-color:#e8f1eb}
+/* HOME PAGE TOP: featured carousel on the left (2/3 of the width) and three
+   headlines on the right (1/3), split by a thin vertical line */
+.lead2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:0;margin-top:26px}
+.lead2 .car{padding-right:30px;border-right:1px solid var(--line)}
+.side2{padding-left:30px}
+@media (max-width:980px){.lead2{grid-template-columns:minmax(0,1fr)}.lead2 .car{padding:0 0 24px;border:0;border-bottom:1px solid var(--line)}.side2{padding:24px 0 0}}
+
+/* .fbtn = the green Follow button in the header */
+.fbtn{border:0;background:var(--green);color:#fff;border-radius:4px;padding:10px 16px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;transition:background .2s}
+.fbtn:hover{background:#174a2c}
+/* the email box and Follow button joined together into one bar */
+.ff{display:flex;border:1px solid var(--ink);border-radius:4px;overflow:hidden;margin-top:10px}
+.ff input{flex:1;min-width:0;border:0;outline:0;padding:0 14px;height:44px}
+.ff button{border:0;background:var(--ink);color:#fff;padding:0 18px;font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background .2s}
+.ff button:hover{background:var(--green)}
+#msg{color:var(--green)}#msg a{text-decoration:underline}
+
+/* REAL PHOTOS: fill their box and crop neatly */
+.ph{display:block}.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.big .ph img{animation:kb 18s ease-in-out infinite alternate}
+.card .ph img,.big .ph img{transition:transform .7s}
+.card:hover .ph img{transform:scale(1.05)}
+/* writer names: a dotted underline shows they're clickable */
+.wl{color:var(--ink);font-weight:500;text-decoration:underline dotted 1px;text-underline-offset:3px;transition:color .2s}
+.wl:hover{color:var(--green);text-decoration-style:solid}
+.hl a:hover h3,.big a:hover h2{color:var(--green)}
+
+/* ARTICLE PAGE: a narrow column that's comfortable to read, like a printed page */
+.art{max-width:720px;margin:0 auto;padding-top:40px}
+.art>.kick{display:inline-block}
+.art h1{font:400 clamp(34px,5vw,54px)/1.08 'Libre Caslon Display',serif;margin:10px 0 14px}
+.meta{font-size:15px;color:var(--muted);padding-bottom:18px;border-bottom:1px solid var(--line)}
+.hero{margin:24px 0 0}.hero img{width:100%;border-radius:2px}
+.body{font:18px/1.75 'Libre Caslon Text',Georgia,serif;margin-top:26px;overflow-wrap:break-word}
+.body p{margin:0 0 1.1em}
+.body h2,.body h3,.body h4{font-family:'Libre Caslon Text',serif;margin:1.4em 0 .5em;line-height:1.25}
+.body img{max-width:100%;height:auto;margin:1em auto}
+.body figure{margin:1.4em 0}.body figcaption{font:13px/1.4 'Instrument Sans',sans-serif;color:var(--muted);margin-top:6px}
+.body a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.body blockquote{margin:1.4em 0;padding-left:20px;border-left:3px solid var(--green);font-style:italic;color:var(--ink2)}
+.body iframe{max-width:100%;width:100%;aspect-ratio:16/9;height:auto;border:0}
+.body ul,.body ol{padding-left:1.3em}
+.body table{width:100%;border-collapse:collapse;font-size:15px}.body td,.body th{border:1px solid var(--line);padding:6px 8px}
+.body .wp-block-columns{display:flex;flex-wrap:wrap;gap:20px}.body .wp-block-column{flex:1 1 240px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tags span{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:3px 10px}
+.orig{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:14px}
+.orig a{color:var(--green);font-weight:600}
+
+/* WRITER PAGE: a round badge with their initials, then their articles */
+.wh{display:flex;gap:22px;align-items:center;padding:40px 0 10px}
+.av{flex:none;width:88px;height:88px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font:400 34px 'Libre Caslon Display',serif}
+.wh h1{font:400 clamp(36px,5vw,56px)/1.05 'Libre Caslon Display',serif;margin:4px 0 6px}
+.wh p{margin:0 0 6px;color:var(--ink2)}
+/* ALL WRITERS: a searchable A-Z list in columns */
+.wf{display:block;width:100%;max-width:420px;margin:18px auto 26px;border:1px solid var(--line);border-radius:99px;padding:11px 18px;font-size:16px;outline:0}
+.wf:focus{border-color:var(--ink)}
+.wlist{columns:4 220px;column-gap:28px}
+.wlist a{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);break-inside:avoid;font-size:15px;transition:color .2s,padding .2s}
+.wlist a:hover{color:var(--green);padding-left:6px}
+.wlist small{color:var(--muted)}
+@media (max-width:640px){.wh{align-items:flex-start}.av{width:60px;height:60px;font-size:24px}.body{font-size:17px}}
+/* ANIMATIONS
+   drop  = title letters fall into place      fade  = fade in
+   draw  = the double rule stretches out      kb    = slow zoom on photos
+   float = the moon bobbing up and down */
+@keyframes drop{from{opacity:0;transform:translateY(-30%)}}
+@keyframes fade{from{opacity:0}}
+@keyframes draw{from{transform:scaleX(0)}}
+@keyframes kb{to{transform:scale(1.08)}}
+@keyframes float{50%{transform:translateY(-10px) rotate(-3deg)}}
+
+/* RESPONSIVE DESIGN
+   @media rules change the layout on smaller screens:
+     under 980px (tablets): 2-column grid, carousel on top
+     under 640px (phones):  1 column, smaller title, date hidden,
+                            menu scrolls sideways, dropdowns hidden */
+@media (max-width:980px){
+ .lead{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .lead>.c2{grid-column:1/-1;order:-1;padding:0 0 24px;border:0!important;border-bottom:1px solid var(--line)!important;margin-bottom:24px}
+ .lead>div:first-child{padding-left:0}
+ .lead>.c3{padding-right:0}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .night .in{grid-template-columns:minmax(0,1fr) 200px}
+ .night .in>div:last-child{grid-column:1/-1}
+}
+@media (max-width:640px){
+ .wrap{padding:0 18px}
+ .mrow{grid-template-columns:1fr auto}
+ .dt{display:none}.elogo{width:38px;height:38px}
+ .mrow{grid-template-columns:auto 1fr auto;gap:12px}
+ .title{font-size:clamp(40px,13vw,60px);justify-self:start}
+ .mast{text-align:left}
+  .menu{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;margin:0 -18px;padding:0 4px}
+ .menu::-webkit-scrollbar{display:none}
+ .menu>li>a{white-space:nowrap}
+ .menu svg,.sub{display:none}
+ .lead{grid-template-columns:minmax(0,1fr)}
+ .lead>div{padding:0!important;border:0!important}
+ .lead>.c1{border-top:1px solid var(--line)!important;padding-top:18px!important}
+ .lead>.c3{border-top:1px solid var(--line)!important;padding-top:18px!important;margin-top:18px}
+ .grid{grid-template-columns:minmax(0,1fr);gap:30px}
+ .night .in{grid-template-columns:minmax(0,1fr)}
+ .moon{width:150px;height:150px;order:-1}
+ .fg{grid-template-columns:minmax(0,1fr);gap:30px}
+ .slim nav{display:none}
+ .fbtn{display:none}
+}
+/* ACCESSIBILITY: if someone has turned on "reduce motion" in their phone or computer settings
+   (it can help people who get dizzy from animations), almost all movement is switched off. */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.card{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<!-- Canvas for the heat-cursor effect. pointer-events:none lets clicks pass through it to the page underneath. -->
+<canvas id="heat-cursor" aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;z-index:70"></canvas>
+
+<!-- Sticky bar that slides down once you scroll (the section links are filled in by JavaScript) -->
+<div class="slim" id="slim"><div class="wrap"><a href="#"><b>The Update</b></a><nav id="snav" aria-label="Sections"></nav><button class="sbtn" data-search aria-label="Search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></div><div class="prog" id="prog"></div></div>
+
+<!-- MASTHEAD: logo and date | The Update | search and Follow, then the tagline and the menu -->
+<header class="mast wrap">
+ <div class="mrow">
+  <div class="date"><img class="elogo" src="img/ecolint.png" alt="Ecolint"><div class="dt"><b id="today"></b><span>Ecolint La Châtaigneraie</span></div></div>
+  <a href="#" class="title" id="title" aria-label="The Update, home"></a>
+  <div class="act"><button class="sbtn" data-search aria-label="Search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><button class="fbtn" id="fol">Follow</button></div>
+ </div>
+ <div class="tag">La Châtaigneraie's Online Newspaper</div>
+ <nav class="main" aria-label="Sections"><ul class="menu" id="menu"></ul></nav>
+ <div class="rule2"></div>
+</header>
+
+<!-- <main> starts empty. JavaScript fills it with either the home page or a section page,
+     depending on the link (e.g. .../#news shows the News page). -->
+<main class="wrap" id="main"><p class="empty">Loading The Update…</p></main>
+
+<!-- FOOTER -->
+<footer><div class="wrap">
+ <div class="fg">
+  <div><div class="fm">The Update</div><p style="font-style:italic;font-family:'Libre Caslon Text',serif">La Châtaigneraie's Online Newspaper</p>
+   <div class="eco"><img src="img/ecolint.png" alt="Ecolint"><p style="margin:0">Ecolint, Campus de La Châtaigneraie<br>Chemin de la Ferme 2, 1297 Founex</p></div></div>
+  <div><h4>Sections</h4><div class="fs" id="fs"></div></div>
+  <div id="follow"><h4>Follow The Update via email</h4><p>New articles in your inbox as soon as they're published.</p>
+   <form class="ff" id="f"><input type="email" required placeholder="Email address" aria-label="Email address"><button>Follow</button></form><p id="msg" aria-live="polite"></p></div>
+ </div>
+ <div class="fb"><span>© 2026 The Update. Written by Farrin Vaishnav.</span><a href="https://thelachatupdate.com/">thelachatupdate.com</a></div>
+</div></footer>
+
+<!-- Back-to-top button and the full-screen search box (hidden until opened) -->
+<button class="totop" id="totop" aria-label="Back to top"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 15 6-6 6 6"/></svg></button>
+<div class="so" id="so" role="dialog" aria-label="Search"><button class="sbtn x" id="sx" aria-label="Close search">✕</button><div class="box"><div class="kick">Search The Update</div><input id="sq" type="search" placeholder="Type a title, writer or topic…" aria-label="Search articles"><div class="res" id="sres"></div></div></div>
+
+<script>
+{
+// ===================================================================
+// MAIN SCRIPT
+// Everything is inside { } so these variable names don't clash with
+// any other script on the page.
+// ===================================================================
+
+// ARTICLES
+// Each article is its own file in content/articles/ (added and edited in Pages CMS).
+// When anything changes, build.mjs turns them all into data/articles.json, where each article
+// is a short list: [id, title, date, writers, sections, summary, photo, original link, tags].
+// The full text is kept separately in data/b/0.json, data/b/1.json ... (25 articles per file),
+// so the page loads fast and only downloads an article's text when you open it.
+// Photos are in media/ (uploaded in Pages CMS); build.mjs shrinks big ones.
+let A=[];                 // the list of all articles, filled in once data/articles.json has loaded
+const BY={};              // BY[id] = article, for quick look-ups
+const WR={};              // WR['isabelle-king'] = {n:'Isabelle King', L:[her articles]}
+const STAFF='The Update'; // shown when the original article has no writer's name
+
+// SECTIONS: the menu. k = short key used in links (#news), n = the name shown,
+// sub = the sub-sections that appear in the dropdown.
+const SEC=[{k:'spotlight',n:'Student Spotlight'},{k:'news',n:'News',sub:[{k:'local',n:'Local'},{k:'global',n:'Global'}]},{k:'features',n:'Features'},{k:'critics',n:"Critics' Corner",sub:[{k:'lit',n:'Literature'},{k:'music',n:'Music'},{k:'movies',n:'Movies'}]},{k:'fun',n:'Entertainment'},{k:'chestnuts',n:'Little Chestnuts',sub:[{k:'poetry',n:'Poetry'},{k:'stories',n:'Short Stories'}]},{k:'campus',n:'Campus Life'},{k:'misc',n:'Miscellaneous',sub:[{k:'night',n:'Under the Night Sky'}]},{k:'archive',n:'Archive'},{k:'writers',n:'Writers'}];
+// Two quick look-up tables built from SEC:
+//   NAME['local']   -> 'Local'   (turn a key into its display name)
+//   PARENT['local'] -> the News section (find which section a sub-section belongs to)
+const NAME={},PARENT={};SEC.forEach(s=>{NAME[s.k]=s.n;(s.sub||[]).forEach(u=>{NAME[u.k]=u.n;PARENT[u.k]=s})});
+// Shortcut: $('main') instead of document.getElementById('main')
+const $=id=>document.getElementById(id);
+// esc() makes text safe to put into the page: it turns < > & " ' into codes the browser
+// shows as text, so a title can never accidentally break the HTML.
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// still = true if the visitor asked their device for reduced motion; animations then stay still
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const arrow='<svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m1 1 4 4 4-4"/></svg>';
+// slug('Isabelle King') -> 'isabelle-king' (used in writer links like #w-isabelle-king)
+const slug=n=>n.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+// nice dates: '2026-12-17' -> '17 December 2026'
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const day=s=>{const[y,m,d]=s.split('-');return `${+d} ${MONTHS[m-1]} ${y}`};
+// kick(article) = the label shown above a headline (the article's most specific section)
+const kick=a=>esc(NAME[a.c[a.c.length-1]]||'');
+// inSec(article, 'news') = true if the article is in News or any of its sub-sections
+const inSec=(a,k)=>a.c.includes(k)||(SEC.find(s=>s.k===k)?.sub||[]).some(u=>a.c.includes(u.k));
+// who(article) = the writers' names as links to their writer pages ("By Emily Bevan and Christabel Papallo")
+const who=a=>{const w=a.w.length?a.w:[STAFF];const L=w.map(n=>`<a class="wl" href="#w-${slug(n)}">${esc(n)}</a>`);return L.length>1?L.slice(0,-1).join(', ')+' and '+L[L.length-1]:L[0]};
+const pic=a=>a.i?`<img src="${esc(a.i)}" alt="" loading="lazy">`:`<i class="ip" aria-hidden="true"></i>`;
+const pics=()=>{}; // photos load by themselves (loading="lazy" waits until they're near the screen)
+
+// Today's date in the masthead, written the British way: "Thursday, 17 December 2026"
+$('today').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+// Split "The Update" into separate letters, each with a slightly later animation delay (40ms apart),
+// so the letters drop in one after another.
+$('title').innerHTML=[...'The Update'].map((c,i)=>c===' '?' ':`<span style="animation-delay:${i*40}ms">${c}</span>`).join('');
+// Build the menu from SEC. Sections with sub-sections also get an arrow and a dropdown list.
+$('menu').innerHTML=SEC.map(s=>`<li><a href="#${s.k}" data-k="${s.k}">${esc(s.n)}${s.sub?arrow:''}</a>${s.sub?`<ul class="sub">${s.sub.map(u=>`<li><a href="#${u.k}">${esc(u.n)}</a></li>`).join('')}</ul>`:''}</li>`).join('');
+// The same section links again, for the sticky bar and the footer
+$('snav').innerHTML=SEC.map(s=>`<a href="#${s.k}">${esc(s.n)}</a>`).join('');
+$('fs').innerHTML=SEC.map(s=>`<a href="#${s.k}" style="display:block">${esc(s.n)}</a>`).join('');
+
+// card(article, position) returns the HTML for one story card.
+// The photo and headline link to the article; each writer's name links to their writer page.
+// With no photo: a text card with a big quotation mark instead.
+function card(a,i){
+ const meta=`<div class="by">${day(a.d)} · ${who(a)}</div>`;
+ if(a.i)return `<article class="card" style="--dl:${(i%3)*.08}s"><a href="#a-${a.id}" class="ph">${pic(a)}</a><div class="kick">${kick(a)}</div><a href="#a-${a.id}"><h3>${esc(a.t)}</h3><p>${esc(a.b)}</p></a>${meta}</article>`;
+ return `<article class="card txt" style="--dl:${(i%3)*.08}s"><div class="kick">${kick(a)}</div><a href="#a-${a.id}"><span class="q">“</span><h3>${esc(a.t)}</h3><p>${esc(a.b)}</p></a>${meta}</article>`}
+// IntersectionObserver watches the cards and adds the class "in" when one scrolls into view (the fade-up).
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -30px'});
+const watch=g=>{g.querySelectorAll('.card:not(.in)').forEach(c=>still?c.classList.add('in'):io.observe(c));pics(g)};
+
+// wall() builds a full story area: filter chips, the grid of cards and the "Older posts" button.
+//   host = where to put it, base = the articles, chips = the filter buttons, step = cards per batch.
+// A chip with a "y" (year) filters by year instead of by section.
+function wall(host,base,chips,step){
+ let L=base,n=0;const STEP=step||9;
+ const ch=document.createElement('div');ch.className='chips';
+ const g=document.createElement('div');g.className='grid';
+ const b=document.createElement('button');b.className='more';b.textContent='Older posts';
+ const add=()=>{g.insertAdjacentHTML('beforeend',L.slice(n,n+STEP).map(card).join(''));n+=STEP;watch(g);b.hidden=n>=L.length};
+ const set=f=>{L=!f?base:/^\d{4}$/.test(f)?base.filter(a=>a.d.startsWith(f)):base.filter(a=>inSec(a,f));n=0;g.innerHTML=L.length?'':'<p class="empty">No stories here yet.</p>';add()};
+ if(chips&&chips.length){ch.innerHTML=`<button class="chip on" data-f="">All</button>`+chips.map(c=>`<button class="chip" data-f="${c.k}">${esc(c.n)}</button>`).join('');
+  ch.onclick=e=>{const c=e.target.closest('.chip');if(!c)return;ch.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));set(c.dataset.f)};host.append(ch)}
+ b.onclick=add;host.append(g,b);set('');
+}
+// years(list) = a chip for every year that has articles, newest first
+const years=L=>[...new Set(L.map(a=>a.d.slice(0,4)))].map(y=>({k:y,n:y}));
+
+// nightBand() returns the HTML for the Under the Night Sky section (moon drawing + latest columns)
+function nightBand(){
+ const L=A.filter(a=>a.c.includes('night')).slice(0,4);
+ return `<section class="night" id="night"><canvas id="stars"></canvas><div class="wrap in">
+  <div><div class="kick">A regular column</div><h2>Under the <em>Night Sky</em></h2><p>What to look for in the sky above Founex this month, by ${who(L[0]||{w:[]})}.</p></div>
+  <svg class="moon" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80"/><path class="sh2" d="M100 20a80 80 0 0 1 0 160a56 80 0 0 0 0-160z"/><circle cx="72" cy="78" r="14"/><circle cx="118" cy="62" r="8"/><circle cx="110" cy="128" r="11"/><circle cx="70" cy="132" r="5"/></svg>
+  <div class="nl">${L.map(a=>`<a href="#a-${a.id}"><span>${esc(a.t)}</span><small>${day(a.d)}</small></a>`).join('')}<a href="#night"><span>All columns →</span><small></small></a></div>
+ </div></section>`}
+
+// HOME PAGE
+//   FS   = the 3 newest articles with photos -> the rotating featured stories
+//   side = the next 3 articles -> headlines on the right
+//   used = remembers which articles are already on screen so the grid below doesn't repeat them
+function home(m){
+ const FS=A.filter(a=>a.i).slice(0,3);
+ const side=A.filter(a=>!FS.includes(a)).slice(0,3);
+ const used=new Set([...FS,...side]);
+ m.innerHTML=`<section class="lead2">
+  <div class="car" id="car">${FS.map((F,i)=>`<div class="big sl${i?'':' on'}"><a href="#a-${F.id}" class="ph">${pic(F)}</a><div class="kick" style="margin-top:14px">${kick(F)}</div><a href="#a-${F.id}"><h2>${esc(F.t)}</h2><p>${esc(F.b)}</p></a><div class="by">${day(F.d)} · ${who(F)}</div></div>`).join('')}
+   <div class="cnav"><span class="kick" style="color:var(--muted)">Top stories</span><div class="dots">${FS.map((_,i)=>`<button aria-label="Story ${i+1}" class="${i?'':'on'}"></button>`).join('')}</div><button class="arw" data-d="-1" aria-label="Previous story">‹</button><button class="arw" data-d="1" aria-label="Next story">›</button></div></div>
+  <div class="side2">${side.map(a=>`<div class="hl"><div class="kick">${kick(a)}</div><a href="#a-${a.id}"><h3>${esc(a.t)}</h3><p>${esc(a.b)}</p></a><div class="by">${who(a)}</div></div>`).join('')}</div>
+ </section>
+ <div class="sh"><h2>Latest stories</h2><span class="by">${A.length} articles since ${A[A.length-1].d.slice(0,4)} · <a href="#follow">Get them by email →</a></span></div>`;
+ const box=document.createElement('div');m.append(box);
+ wall(box,A.filter(a=>!used.has(a)),SEC.filter(s=>s.k!=='writers').map(s=>({k:s.k,n:s.n})),9);
+ m.insertAdjacentHTML('beforeend',nightBand());startStars();
+ pics(m);carousel();
+}
+// CAROUSEL
+// carT stores the 7-second timer so it can be stopped when you leave the home page.
+// go(n) shows story number n: % wraps around, so after the last story it goes back to the first.
+let carT;
+function carousel(){const c=$('car');if(!c)return;const sl=[...c.querySelectorAll('.sl')],dt=[...c.querySelectorAll('.dots button')];let i=0;
+ const go=n=>{i=(n+sl.length)%sl.length;sl.forEach((x,j)=>x.classList.toggle('on',j===i));dt.forEach((x,j)=>{x.classList.remove('on');void x.offsetWidth;x.classList.toggle('on',j===i)});restart()};
+ const restart=()=>{clearInterval(carT);if(!still)carT=setInterval(()=>{if(!c.classList.contains('paused'))go(i+1)},7000)};
+ dt.forEach((d,j)=>d.onclick=()=>go(j));c.querySelectorAll('.arw').forEach(b=>b.onclick=()=>go(i+ +b.dataset.d));
+ c.onmouseenter=()=>c.classList.add('paused');c.onmouseleave=()=>c.classList.remove('paused');restart()}
+
+// SECTION PAGE (e.g. #news): big title, how many stories, then that section's articles,
+// with chips for its sub-sections (or for each year, on the Archive page).
+function category(m,k){
+ const p=PARENT[k],s=SEC.find(x=>x.k===k);
+ const L=A.filter(a=>inSec(a,k));
+ m.innerHTML=`<div class="ch"><span class="kick">${p?esc(p.n):'Section'}</span><h1>${esc(NAME[k])}</h1>${k==='archive'?'':`<p>${L.length} ${L.length===1?'story':'stories'}</p>`}</div>`;
+ const box=document.createElement('div');m.append(box);
+ wall(box,L,k==='archive'?years(L):s&&s.sub?s.sub:null);
+ if(k==='night'||k==='misc'){m.insertAdjacentHTML('beforeend',nightBand());startStars()}
+}
+
+// WRITERS PAGE (#writers): every writer A to Z, with how many articles each has written.
+// The search box filters the list as you type.
+function writers(m){
+ const W=Object.entries(WR).filter(([k])=>k!==slug(STAFF)).sort((a,b)=>a[1].n.localeCompare(b[1].n));
+ m.innerHTML=`<div class="ch"><span class="kick">The people behind the paper</span><h1>Writers</h1><p>${W.length} writers · click a name to read everything they've written</p></div>
+  <input class="wf" id="wf" type="search" placeholder="Find a writer…" aria-label="Find a writer"><div class="wlist" id="wlist"></div>`;
+ const draw=q=>{$('wlist').innerHTML=W.filter(([,w])=>w.n.toLowerCase().includes(q)).map(([k,w])=>`<a href="#w-${k}"><span>${esc(w.n)}</span><small>${w.L.length}</small></a>`).join('')||'<p class="empty">No writer by that name.</p>'};
+ $('wf').oninput=e=>draw(e.target.value.trim().toLowerCase());draw('');
+}
+
+// ONE WRITER (#w-isabelle-king): their name, when they wrote, and all their articles.
+function writer(m,k){
+ const w=WR[k];if(!w){home(m);return}
+ const L=w.L,first=L[L.length-1].d.slice(0,4),last=L[0].d.slice(0,4);
+ const secs=[...new Set(L.flatMap(a=>a.c))].filter(c=>!PARENT[c]&&c!=='archive').map(c=>NAME[c]);
+ const ini=w.n.split(/\s+/).map(x=>x[0]).slice(0,2).join('');
+ m.innerHTML=`<div class="wh"><div class="av">${esc(ini)}</div><div><span class="kick">Writer</span><h1>${esc(w.n)}</h1>
+  <p>${L.length} ${L.length===1?'article':'articles'} · ${first===last?first:first+'–'+last}${secs.length?' · '+esc(secs.join(', ')):''}</p>
+  <a class="by" href="#writers">← All writers</a></div></div>`;
+ const box=document.createElement('div');m.append(box);
+ wall(box,L,null,12);
+}
+
+// ONE ARTICLE (#a-28247): headline, writers, date, photo, then the full text.
+// The text is fetched from the data/b/ file that holds it.
+async function article(m,id){
+ const a=BY[id];if(!a){home(m);return}
+ const more=a.w.length?A.filter(x=>x!==a&&x.w.some(n=>a.w.includes(n))).slice(0,3):[];
+ const rel=A.filter(x=>x!==a&&!more.includes(x)&&x.c[x.c.length-1]===a.c[a.c.length-1]).slice(0,3);
+ m.innerHTML=`<article class="art"><a class="kick" href="#${a.c[a.c.length-1]}">${kick(a)}</a><h1>${esc(a.t)}</h1>
+  <div class="meta">By ${who(a)} · ${day(a.d)}</div>
+  ${a.i?`<figure class="hero">${pic(a)}</figure>`:''}
+  <div class="body" id="body"><p class="by">Loading the article…</p></div>
+  ${a.g.length?`<div class="tags">${a.g.map(t=>`<span>#${esc(t)}</span>`).join('')}</div>`:''}
+  ${a.u?`<p class="orig"><a href="${esc(a.u)}" target="_blank" rel="noopener">Read this on thelachatupdate.com ↗</a></p>`:''}</article>
+  ${more.length?`<div class="sh"><h2>More by ${esc(a.w.length>1?'these writers':a.w[0])}</h2>${a.w.map(n=>`<a class="by" href="#w-${slug(n)}">All by ${esc(n)} →</a>`).join(' ')}</div><div class="grid" id="g1">${more.map(card).join('')}</div>`:''}
+  ${rel.length?`<div class="sh"><h2>More in ${kick(a)}</h2></div><div class="grid" id="g2">${rel.map(card).join('')}</div>`:''}`;
+ m.querySelectorAll('.grid').forEach(watch);pics(m);
+ try{
+  const n=A.indexOf(a)/25|0,r=await fetch(`data/b/${n}.json`,{cache:'no-cache'}),b=await r.json();
+  if(location.hash!=='#a-'+id)return;
+  const body=$('body');body.innerHTML=b[id]||'<p>This article has no text.</p>';
+  // pictures inside an article still come from the old site; if one can't load, hide it
+  body.querySelectorAll('img').forEach(i=>i.onerror=()=>i.closest('figure')?i.closest('figure').remove():i.remove());
+ }catch(e){$('body').innerHTML=`<p>Couldn't load the article. Please refresh the page.</p>`}
+}
+
+// ROUTER
+// The part of the link after # decides what to show:
+//   #news, #local ...      -> that section's page      #writers -> all writers
+//   #w-isabelle-king       -> one writer's articles     #a-28247 -> one article
+//   nothing                -> the home page
+// This makes one HTML file behave like a site with many pages, and the back button still works.
+function route(){
+ const k=decodeURIComponent(location.hash.slice(1));const m=$('main');stopStars();clearInterval(carT);
+ document.querySelectorAll('.menu>li>a').forEach(a=>a.classList.toggle('on',!!k&&(a.dataset.k===k||!!(PARENT[k]&&PARENT[k].k===a.dataset.k)||(k.startsWith('w-')&&a.dataset.k==='writers'))));
+ if(k.startsWith('a-'))article(m,k.slice(2));
+ else if(k.startsWith('w-'))writer(m,k.slice(2));
+ else if(k==='writers')writers(m);
+ else if(NAME[k])category(m,k);
+ else if(!k||k==='top')home(m);
+ else if(document.getElementById(k))return;
+ else home(m);
+}
+// Every time the # part of the link changes, draw the new page and scroll to the top.
+// #follow is just a jump within the page, so it's ignored here.
+addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(k==='follow')return;route();scrollTo({top:0,behavior:'auto'})});
+
+// SCROLL EFFECTS: show the sticky bar after 230px, show back-to-top after 900px,
+// and set the progress line's width to how far down the page you are (as a percentage).
+const slim=$('slim'),prog=$('prog');
+addEventListener('scroll',()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;slim.classList.toggle('show',y>230);$('totop').classList.toggle('show',y>900);prog.style.width=(h>0?y/h*100:0)+'%'},{passive:true});
+$('totop').onclick=()=>scrollTo({top:0,behavior:still?'auto':'smooth'});
+
+// FOLLOW: the header button scrolls down to the email box. The real email list lives on
+// thelachatupdate.com, so the message sends people there.
+$('fol').onclick=()=>{$('follow').scrollIntoView({behavior:still?'auto':'smooth'});setTimeout(()=>$('f').querySelector('input').focus({preventScroll:true}),600)};
+$('f').onsubmit=e=>{e.preventDefault();$('msg').innerHTML='Nearly there: finish following on <a href="https://thelachatupdate.com/">thelachatupdate.com</a>, where the email list lives.'};
+
+// SEARCH
+// drawS() matches writers' names first, then articles by title, writer, summary or tag,
+// and shows up to 15 results. Keyboard: "/" opens, Escape closes, arrows move, Enter opens.
+const so=$('so'),sq=$('sq');let res=[],hi=0;
+function drawS(){const q=sq.value.trim().toLowerCase();
+ const ws=q.length>1?Object.entries(WR).filter(([,w])=>w.n.toLowerCase().includes(q)).slice(0,4).map(([k,w])=>({h:'#w-'+k,t:w.n,s:`Writer · ${w.L.length} ${w.L.length===1?'article':'articles'}`})):[];
+ const as=(q?A.filter(a=>(a.t+' '+a.w.join(' ')+' '+a.b+' '+a.g.join(' ')).toLowerCase().includes(q)):A).slice(0,15-ws.length).map(a=>({h:'#a-'+a.id,t:a.t,s:(a.w.join(', ')||STAFF)+' · '+a.d.slice(0,4)}));
+ res=[...ws,...as];hi=0;
+ $('sres').innerHTML=res.length?res.map((r,i)=>`<a href="${r.h}" class="${i?'':'hi'}"><span>${esc(r.t)}</span><small>${esc(r.s)}</small></a>`).join(''):'<p class="by">Nothing matched. Try another word.</p>'}
+const openS=()=>{so.classList.add('open');sq.value='';drawS();setTimeout(()=>sq.focus(),30)};
+const closeS=()=>so.classList.remove('open');
+document.querySelectorAll('[data-search]').forEach(b=>b.onclick=openS);
+$('sx').onclick=closeS;sq.oninput=drawS;$('sres').onclick=e=>{if(e.target.closest('a'))closeS()};
+addEventListener('keydown',e=>{
+ if(e.key==='/'&&!so.classList.contains('open')&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();openS()}
+ if(!so.classList.contains('open'))return;
+ if(e.key==='Escape')closeS();
+ if((e.key==='ArrowDown'||e.key==='ArrowUp')&&res.length){e.preventDefault();hi=(hi+(e.key==='ArrowDown'?1:-1)+res.length)%res.length;[...$('sres').children].forEach((c,i)=>c.classList.toggle('hi',i===hi))}
+ if(e.key==='Enter'&&res[hi]){location.hash=res[hi].h;closeS()}});
+
+// NIGHT SKY ANIMATION
+// sizeStars() scatters stars to fit the section; drawStars() runs ~60 times a second, making each
+// star twinkle with sin() and now and then sending a green shooting star across.
+// It only animates while the section is on screen, to save battery.
+let sc,sx,stars=[],shoot=null,ro,io2,vis=false,raf=0;
+function sizeStars(){const r=sc.getBoundingClientRect(),p=devicePixelRatio||1;sc.width=r.width*p;sc.height=r.height*p;sx.setTransform(p,0,0,p,0,0);stars=Array.from({length:Math.round(r.width*r.height/3200)},()=>({x:Math.random()*r.width,y:Math.random()*r.height,r:Math.random()*1.3+.4,ph:Math.random()*6.28,s:Math.random()*.03+.01}))}
+function drawStars(){if(!sc)return;const w=sc.clientWidth,h=sc.clientHeight;sx.clearRect(0,0,w,h);
+ for(const s of stars){s.ph+=s.s;sx.globalAlpha=.12+.38*Math.abs(Math.sin(s.ph));sx.fillStyle='#0b1f44';sx.beginPath();sx.arc(s.x,s.y,s.r,0,6.28);sx.fill()}
+ if(!shoot&&Math.random()<.007)shoot={x:Math.random()*w*.7,y:Math.random()*h*.4,l:0};
+ if(shoot){shoot.l+=7;const g=sx.createLinearGradient(shoot.x,shoot.y,shoot.x+shoot.l,shoot.y+shoot.l*.45);g.addColorStop(0,'rgba(29,92,54,0)');g.addColorStop(1,'rgba(29,92,54,.85)');sx.globalAlpha=1;sx.strokeStyle=g;sx.lineWidth=1.8;sx.beginPath();sx.moveTo(shoot.x,shoot.y);sx.lineTo(shoot.x+shoot.l,shoot.y+shoot.l*.45);sx.stroke();if(shoot.l>200)shoot=null}
+ sx.globalAlpha=1;if(!still&&vis)raf=requestAnimationFrame(drawStars)}
+function startStars(){sc=$('stars');if(!sc)return;sx=sc.getContext('2d');ro=new ResizeObserver(sizeStars);ro.observe(sc);sizeStars();
+ io2=new IntersectionObserver(es=>{const was=vis;vis=es[0].isIntersecting;if(vis&&!was)drawStars()});io2.observe(sc);drawStars()}
+function stopStars(){cancelAnimationFrame(raf);ro&&ro.disconnect();io2&&io2.disconnect();vis=false;sc=null}
+
+// LOAD THE ARTICLES, then draw the first page.
+// Each list from the file becomes an object with short names:
+//   id, t = title, d = date, w = writers, c = sections, b = summary, i = photo (empty if none), u = original link, g = tags
+// It also builds WR: every writer and the list of their articles (newest first).
+fetch('data/articles.json',{cache:'no-cache'}).then(r=>r.json()).then(rows=>{
+ A=rows.map(([id,t,d,w,c,b,i,u,g])=>({id:String(id),t,d,w,c,b,i,u,g}));
+ A.forEach(a=>{BY[a.id]=a;(a.w.length?a.w:[STAFF]).forEach(n=>{const k=slug(n);(WR[k]=WR[k]||{n,L:[]}).L.push(a)})});
+ route();
+}).catch(()=>{$('main').innerHTML='<p class="empty">The articles could not be loaded. Please refresh the page.</p>'});
+}
+</script>
+
+<script>
+// ===================================================================
+// HEAT CURSOR
+// The whole screen is covered by an invisible grid of points, 10px apart.
+// Every point has a "heat" value (0 = cold/invisible) and an angle.
+// Moving the mouse heats up the points near it; each point is drawn as a
+// tiny dash whose colour goes from navy (cool) to green (hot), and which
+// turns to point the way the mouse is moving. Every frame the heat drops,
+// so the trail fades out behind the cursor.
+// (() => { ... })() runs straight away and keeps its variables private.
+// ===================================================================
+(() => {
+  const COLD = [18, 45, 102];   // navy
+  const HOT  = [92, 190, 70];   // green
+  // GAP = space between grid points (px), RADIUS = how far around the mouse heats up (px),
+  // COOL = each frame, heat is multiplied by 0.9 (it loses 10%), which makes it fade.
+  const GAP = 10, RADIUS = 26, COOL = 0.9;
+  const canvas = document.getElementById('heat-cursor');
+  const ctx = canvas.getContext('2d');
+  // Only run with a real mouse (not touchscreens), and not for people who asked for reduced motion
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  // heat and angle are Float32Arrays: fast lists of numbers, one per grid point.
+  // running = whether the animation loop is on; last = the previous mouse position.
+  let cols = 0, rows = 0, heat, angle, dpr = 1, running = false, last = null;
+  // resize(): fit the canvas to the window (extra pixels on sharp screens, max 2x),
+  // work out how many grid columns and rows fit, and reset all points to cold.
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr;
+    canvas.style.width = innerWidth + 'px'; canvas.style.height = innerHeight + 'px';
+    cols = Math.ceil(innerWidth / GAP) + 1; rows = Math.ceil(innerHeight / GAP) + 1;
+    heat = new Float32Array(cols * rows);
+    angle = new Float32Array(cols * rows).fill(-Math.PI / 4);
+  }
+  // frame(): draws one picture of the effect. Runs about 60 times a second while anything is warm.
+  function frame() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    ctx.lineCap = 'round';
+    let alive = false;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const i = r * cols + c, h = heat[i];
+      // Points that are almost cold are reset to 0 and skipped, which keeps it fast
+      if (h < 0.015) { heat[i] = 0; continue; }
+      alive = true;
+      heat[i] = h * COOL;
+      const t = Math.min(h, 1);
+      // Blend the colour: t=0 gives navy, t=1 gives green, anything in between is a mix.
+      // Hotter dashes are also longer, thicker and less see-through.
+      const col = COLD.map((v, k) => Math.round(v + (HOT[k] - v) * t));
+      const len = 2 + 4 * t, a = angle[i], x = c * GAP, y = r * GAP;
+      // cos and sin turn the angle into an x and y direction, so the dash points the right way
+      const dx = Math.cos(a) * len / 2, dy = Math.sin(a) * len / 2;
+      ctx.strokeStyle = `rgba(${col[0]},${col[1]},${col[2]},${0.15 + 0.7 * t})`;
+      ctx.lineWidth = 1 + 0.6 * t;
+      ctx.beginPath(); ctx.moveTo(x - dx, y - dy); ctx.lineTo(x + dx, y + dy); ctx.stroke();
+    }
+    // Keep animating while something is still warm; once it's all cold, stop to save battery
+    if (alive) requestAnimationFrame(frame);
+    else { running = false; ctx.clearRect(0, 0, innerWidth, innerHeight); }
+  }
+  // onMove(): runs every time the mouse moves.
+  function onMove(e) {
+    if (e.pointerType && e.pointerType !== 'mouse') return;
+    if (!fine.matches || calm.matches) return;
+    const x = e.clientX, y = e.clientY;
+    // How far the mouse moved since last time: speed and direction (atan2 gives the angle)
+    const vx = last ? x - last.x : 0, vy = last ? y - last.y : 0;
+    last = { x, y };
+    const speed = Math.hypot(vx, vy);
+    const dir = speed > 0.5 ? Math.atan2(vy, vx) : null;
+    // Moving faster adds more heat (boost goes from 0.25 up to 1)
+    const boost = Math.min(1, 0.25 + speed / 30);
+    // Only check the grid points in a small square around the mouse, not the whole screen
+    const c0 = Math.max(0, Math.floor((x - RADIUS) / GAP)), c1 = Math.min(cols - 1, Math.ceil((x + RADIUS) / GAP));
+    const r0 = Math.max(0, Math.floor((y - RADIUS) / GAP)), r1 = Math.min(rows - 1, Math.ceil((y + RADIUS) / GAP));
+    for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
+      const d = Math.hypot(c * GAP - x, r * GAP - y);
+      if (d > RADIUS) continue;
+      // f = how strongly this point is affected: 1 right under the mouse, falling to 0 at the
+      // edge of the circle. Squaring it makes the centre much hotter than the edge.
+      const f = (1 - d / RADIUS) ** 2, i = r * cols + c;
+      heat[i] = Math.min(1.4, heat[i] + f * boost * 0.55);
+      if (dir !== null) {
+        // Turn the dash part of the way towards the mouse's direction.
+        // atan2(sin, cos) keeps the difference between -180° and 180° so it turns the short way round.
+        let diff = dir - angle[i];
+        diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+        angle[i] += diff * f * 0.5;
+      }
+    }
+    // Start the animation loop if it isn't already running
+    if (!running) { running = true; requestAnimationFrame(frame); }
+  }
+  // Set everything up, and listen for the window resizing, the mouse moving and the mouse leaving
+  resize();
+  addEventListener('resize', resize);
+  addEventListener('pointermove', onMove, { passive: true });
+  document.addEventListener('pointerleave', () => { last = null; });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+# Pages CMS settings (https://pagescms.org)
+# This file builds the "Add article" form that writers fill in.
+# When they click Save, Pages CMS writes the article into content/articles/
+# and Cloudflare rebuilds the website about a minute later.
+
+media:
+  input: media        # uploaded photos are saved in the media/ folder
+  output: /media      # ...and shown on the site at /media/...
+
+content:
+  - name: articles
+    label: Articles
+    type: collection
+    path: content/articles
+    filename: "{year}-{month}-{day}-{primary}.md"
+    format: yaml-frontmatter
+    view:
+      fields: [title, date, writers, sections]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+
+      - name: writers
+        label: Writer(s)
+        description: "One name per line, e.g. Emily Bevan. Leave empty to credit The Update."
+        type: string
+        list: true
+
+      - name: sections
+        label: Section
+        description: "Pick one (or more). Sub-sections also show up under their main section."
+        type: select
+        required: true
+        options:
+          multiple: true
+          values:
+            - { value: spotlight, label: "Student Spotlight" }
+            - { value: news, label: "News" }
+            - { value: local, label: "News › Local" }
+            - { value: global, label: "News › Global" }
+            - { value: features, label: "Features" }
+            - { value: critics, label: "Critics' Corner" }
+            - { value: lit, label: "Critics' Corner › Literature" }
+            - { value: music, label: "Critics' Corner › Music" }
+            - { value: movies, label: "Critics' Corner › Movies" }
+            - { value: fun, label: "Entertainment" }
+            - { value: chestnuts, label: "Little Chestnuts" }
+            - { value: poetry, label: "Little Chestnuts › Poetry" }
+            - { value: stories, label: "Little Chestnuts › Short Stories" }
+            - { value: campus, label: "Campus Life" }
+            - { value: misc, label: "Miscellaneous" }
+            - { value: night, label: "Miscellaneous › Under the Night Sky" }
+            - { value: archive, label: "Archive" }
+
+      - name: summary
+        label: Summary
+        description: "One or two sentences for the cards. Leave empty and the start of the article is used."
+        type: text
+
+      - name: photo
+        label: Main photo
+        type: image
+
+      - name: tags
+        label: Tags (optional)
+        type: string
+        list: true
+
+      - name: original
+        label: Link on the old site
+        description: "Only for articles copied from thelachatupdate.com. Leave empty for new articles."
+        type: string
+
+      - name: body
+        label: Article
+        type: rich-text
+        required: true

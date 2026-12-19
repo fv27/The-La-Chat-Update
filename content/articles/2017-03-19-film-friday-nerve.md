@@ -1,0 +1,25 @@
+---
+title: "Film Friday: Nerve"
+date: 2017-03-19
+writers: []
+sections:
+  - archive
+summary: "Ahhh yes. Nerve. That surprisingly underrated hit movie about truth or dare, starring Dave Franco’s hot younger brother and the chick from Scream Queens. Pretty much."
+photo: "/media/articles/2017-03-19-film-friday-nerve.webp"
+original: "https://thelachatupdate.com/2017/03/19/film-friday-nerve/"
+---
+
+<p><span>Ahhh yes. </span><i><span>Nerve</span></i><span>. That surprisingly underrated hit movie about truth or dare, starring Dave Franco’s hot younger brother and the chick from Scream Queens. Pretty much. </span></p>
+<p><i><span>Nerve</span></i><span> quadrupled its $20 million budget with a solid $83.7 million at the box office, resonating through teen audiences. That being said, I don’t often see it talked about by film critics or media outlets as much as other films like </span><i><span>Rogue One</span></i><span> or </span><i><span>La La Land</span></i><span>, which is a shame, because it is </span><b>very </b><span>underrated. </span></p>
+<p><img alt="Related image" class="aligncenter" loading="lazy" src="https://i.imgur.com/qacR5wB.gif?resize=482%2C271"/></p>
+<p><em>Plot Summary:</em></p>
+<p><i><span>Nerve </span></i><span>sets itself up as a teen romance; Veronica ‘Vee’ Delmonico (Emma Roberts), is paired up with Ian (yup, just Ian. Dave Franco) after she joins </span><i><span>Nerve</span></i><span> by being totally humiliated by her supposed best friend. </span><i><span>Nerve</span></i><span> (the app) is essentially a social network combined with a truth or dare app where “Watchers pay to watch, Players play to win”. Watcher’s give players dares, and, upon a player completing a dare, they win a cash prize. As the dares get riskier, the cash prizes get bigger. So naturally, it’s as addictive as a vegas casino but as adrenaline inducing as skydiving. </span></p>
+<p><span>Things get interesting and dramatic when Vee ends up creating competition between herself and her bestie, and her ‘best-friend’ Tommy finds out some suspicious stuff about Ian, and the plot slowly and masterfully begins to twist from there. </span></p>
+<p><i><span>The Verdict? </span></i></p>
+<p><i><span>Nerve</span></i><span> treads an interesting line; It appeals to us, (us being teens) by being wholly relatable. </span><i><span>Everyone</span></i><span> has played truth or dare with a group of friends at some point and it’s probably been one of the best (or worst) experiences of your childhood; You either learn a lot of weird stuff about your friends or you get to embarrass them. But that isn’t the only way </span><i><span>Nerve</span></i><span> is relatable; It hits the blind spot between its intense pumping techno and it’s charmingly innocent and dreamy selection of pop-EDM. It follows characters with serious backgrounds and almost cliché backstories whilst reminding us that they are just wild, young, free teens like the rest of us. On top of it all, it’s set in New York City, which is not only one of the most internationally relatable cities, but also definitely the most televised. </span></p>
+<p><i><span>Nerve</span></i><span> is also admittedly a little corny, with its overdramatically rushed climax, hilarious technobabble and a slightly disappointing safe ending. All the relationships between the characters are not terrible for a teen romance (RIP Tommy, you will never get out of the friendzone), however the flat backstories do make seem like an excuse to get all wishy-washy. </span></p>
+<p><span>The unfortunate brilliance of </span><i><span>Nerve</span></i><span> is that it tries (and to an extent succeeds) to play two games. Treading the waterline of innocent teenhood, whilst hiding the serious message about internet anonymity and its consequences under the surface. If the movie had just been another wishy-washy teenage romance movie (i.e The Fault in our Stars), it probably wouldn’t have ended up so well. Likewise, had it followed the path of the techno-thriller, it probably would have flopped by being too alien and far-reaching. So it double dips, luring in the audience with it’s super-hip relatability and carefree romanticism, then guiding us down the intense plot and darker themes the writers wanted to express. It totally works, but given the limited runtime of the movie and it’s effort to keep it PG-13, it’s a little weak in the second department. The source material (a book by the same name) ventures more into the philosophy and ethics of </span><i><span>Nerve</span></i><span>, and I wished they had incorporated more of that into the film. </span></p>
+<p><span>If </span><i><span>Nerve</span></i><span> ever gets a sequel, I hope it finds the courage to venture down the darker path. </span></p>
+<p><b><i>Nerve </i></b><b>deserves a 5.5/7.</b></p>
+<p> </p>
+<p><i><span>The views and opinions expressed in this article are those of the author(s) and are not necessarily endorsed by The Update. We encourage anyone who would like to send an opinion piece to sign up in the ‘About Us’ section of the website.</span></i></p>

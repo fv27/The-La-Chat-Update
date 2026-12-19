@@ -1,0 +1,23 @@
+---
+title: "Boréal: Geneva’s Cutest Coffee Shop"
+date: 2019-01-14
+writers:
+  - "Salomé Olivet"
+sections:
+  - archive
+summary: "Among Geneva’s maze of coffee shops lies Boréal, a hidden gem"
+photo: "/media/articles/2019-01-14-boreal-genevas-cutest-coffee-shop.webp"
+original: "https://thelachatupdate.com/2019/01/14/boreal-genevas-cutest-coffee-shop/"
+---
+
+<p><em>By Salomé Olivet, Year 12</em></p>
+<p>Hidden among Geneva’s maze of coffee shops lies a similar, better version of Starbucks. Everything at Boréal coffee shop is delicious, the staff always welcomes you with a smile, the food and drinks are very <em>instagrammable</em>, and they try to be as environmentally friendly as possible. Is there anything more you can ask for?</p>
+<p>First of all, the basics: coffee. The coffee from Boréal coffee shop is simply like no other, organic and with a unique taste, it will take you by surprise. The first time I tasted it, it was from my mom’s cup. Back then, I did not care for a cup of coffee but the expression on her face told me I had to give it a try. So, I did. And let me tell you I was not disappointed. For the first time, I wanted my own cup! The coffee was nearly acidic but finished off slightly bitter… Words simply cannot do it justice — you’ll have to try it for yourself.</p>
+<p><figure aria-describedby="caption-attachment-20606" class="wp-caption alignnone" id="attachment_20606"><img alt="3608543386_6fe909275f_b" class="alignnone size-full wp-image-20606" loading="lazy" src="https://thelachatupdate.com/wp-content/uploads/2018/11/3608543386_6fe909275f_b.jpg"/><figcaption class="wp-caption-text" id="caption-attachment-20606">The interior of Boréal’s Stand location</figcaption></figure></p>
+<p>Their chai latte is among the other drinks of which I have tried. I found out I was a fan of this drink during my week in Prague and when I came back, I set out on a mission to find a place that sold a good cup of chai. That place was the Boréal Coffee shop. A chai latte is hard to find in Geneva and so far, I have only found and tried one in Starbucks and one in Boréal. The Boréal chai latte cannot even be compared to the Starbucks one. It is on a whole other level. It is the best chai I have personally ever tasted.</p>
+<p>A great dessert to drink is obviously a milkshake. Boréal coffee shop has some known under the name of ‘frappés’. I tried their ‘black and white’ Oreo frappé, topped with whipped cream, it is not something to miss. They seemed to have managed to somehow concentrate the taste of Oreos so much that the drink tastes more of Oreos than the Oreos themselves. Right now, they have a limited-edition milkshake: the ‘Canadian shake’. Go out and try it before it’s too late!</p>
+<p>They have multiple other drinks to choose from including a classic cold or hot chocolate. Rich in chocolate, it is a tasty way to cool down in hot weather or warm up in cold weather. You can also order a matcha latte that I find delicious (though I am no expert), a fresh juice, or a tea.</p>
+<p>In the food section, there are all types of goodies, some even gluten-free, vegan or both. The lemon bar is a vegan, raw and gluten-free treat that I have tried. The nutty-lemon bar, covered with coconut shavings has a wonderful mixture of unexpected, subtle flavors that balance each other out to make every calorie worth it. But while you’re staring at the glass window displaying them, don’t forget to look up where the cookie jars stand, holding crunchy discs of goodness.</p>
+<p>The one thing I absolutely must mention is their muffins which lie among, the brownies, cakes, and cheesecakes (that I have yet to try). The raspberry &amp; white choco muffin is simply succulent. So fluffy, so moist, so… let’s just say that my dad said it was the best muffin he has ever tasted (and yes, he has been to the USA, the land of muffins). I now plan on trying all the other muffins on the menu: very berry, blueberry &amp; cream cheese and chocolate. Needless to say, I finished every last crumb.</p>
+<p>All in all, I highly recommend that you go and visit Boréal coffee shop and support them. They try their best to deliver great products for you and the environment. They have in fact recently switched to bamboo straws to be more sustainable, and many of their products are organic. You can go grab a cup of organic coffee in 4 locations in Geneva (including a smaller location outside Cornavin on Rue de Mont Blanc, and their largest near the Stand tram stop).</p>
+<p>You can check out <a href="http://www.borealcoffee.ch/?sl=en" rel="noopener" target="_blank">their website</a>, or follow them on Instagram <a href="https://www.instagram.com/borealcoffee/?hl=en" rel="noopener" target="_blank">@borealcoffee</a>.</p>

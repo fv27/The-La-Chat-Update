@@ -1,0 +1,34 @@
+---
+title: "How To Write an Excellent SLN Resolution"
+date: 2018-10-11
+writers: []
+sections:
+  - archive
+summary: "Fear not! Advice from a student who had their resolution selected last year."
+photo: "/media/articles/2018-10-11-writing-an-excellent-sln-resolution.webp"
+tags:
+  - "SLN"
+  - "student league of nations"
+  - "UN"
+original: "https://thelachatupdate.com/2018/10/11/writing-an-excellent-sln-resolution/"
+---
+
+<p><em>With the countries announced and students frantically searching for resolution ideas, The Update reached out to one of students who had their resolution selected last year for some advice:</em></p>
+<p><span>This process may be daunting, but the fact that your pair was chosen to represent a country is an achievement in itself!  Whether your resolution is chosen or not, I encourage you all to get the most out of this opportunity. SLN is a hugely rewarding experience; it forces you to research into global issues and potential solutions, and improves your ability to thoroughly develop and communicate your thoughts in a clear, direct manner.</span></p>
+<p><b>What is a resolution?</b></p>
+<p><span>The resolution you are required to submit consists of an A4 page, ideally on word, that addresses an issue within the themes of </span><span>International Security, </span><span>Environmental Sustainability, </span><span>Human Rights , and </span><span>North/South Relations or Development.</span></p>
+<p><span>You should start your proposal by opening with “The General Assembly,” stating the foundations of where your decides originate from.  You are required to use a formal register, and end your resolution by clearly defining your various decides and any key details.</span></p>
+<p><b>Here are my top tips to get you through this first step:</b><b>  </b><b>  </b></p>
+<p><b>Make sure your topic is broad!</b><span>  You want there to be enough room for controversy in order to have an actual debate, with many arguments on both sides, as too narrow a topic will rapidly limit the number of countries that can participate.  At the same time, the topic needs to relate to a current, worldwide issue. While your country still needs to somehow be involved, the issue should not be enclosed to one continent. Therefore, make sure you research thoroughly around your country!  With that being said, ensure your chosen problem has an actual, viable solution, and be flexible enough to bounce between different ideas. </span></p>
+<p> </p>
+<p><b>Use your resources!  <span>Our final resolution came from my partner’s discussion with her parents, so don’t be shy to talk to any teachers and students.  I remember having a mountain of meetings with teachers I had never even met before (Mr Wingate is a Saint), and they were a key role in strengthening our resolution’s core arguments. <em>[Editor’s note: Ms. Jacobson has also shared a google folder with you with lots of useful material, including sample resolutions and more advice].</em></span></b></p>
+<p><b>Get out of your comfort zone!  <span>Don’t pick an ‘easy’ topic or one you </span><i><span>know </span></i><span>will get passed.  The ultimate goal isn’t to have a resolution that passes, but to have an interesting and lively debate.  Our resolution was not even close to passing, as we didn’t want to give in to demands that undermined our pitch, but I personally believe (with probable bias) that it was the best resolution presented as it had the most engagement and debate.  </span></b></p>
+<p><strong>D</strong><b>on’t try and come up with the ‘perfect’ resolution</b><em> – it doesn’t exist!</em><span>  Your aim is to research into your country and hopefully discover an intriguing problem – if your resolution does happen to be picked, you will likely be forced to change certain decides to create opportunities for amendments.  Remember, quality over quantity; don’t feel as though you need to have many decides (I had 4), as it’s the content that truly matters.</span></p>
+<p><b>Always relate your resolution to (ideally multiple) sustainable development goals and the UN Charter!</b><span>  This not only makes it much more likely to be chosen and passed, but also facilitates your defense of your argument by directly linking it to the UN’s own goals.  </span></p>
+<p><b>Do not self sabotage!<span> Although perhaps counter-intuitive, I cannot stress this enough; don’t start writing your resolution by making sure you don’t get picked.  You don’t want to regret not giving it your all. Initially, the idea of speaking in front of～300 people was insanely scary, but it turned out to be an amazing opportunity that I am so grateful to have received.  It forced me to push myself and you learn to be comfortable in the role. If your resolution is not chosen, sign up for as many speeches as you can. You will likely take some time to adjust to the room and process, but feel free to challenge and respond to other countries.  Getting involved can ultimately make or break your experience.</span></b></p>
+<p> </p>
+<p><b>It doesn’t matter which country you’re allocated!<span>  When I found out I was allocated Zimbabwe, I immediately thought our resolution had no hope of even being considered. That assumption was wrong. Just because you don’t have the US or Germany doesn’t mean you are in any way disadvantaged.  At the end of the day, if your resolution addresses a controversial global issue, then the size of your nation has no influence at all.</span></b></p>
+<p><b>Don’t stress out about the formal language!<span>  While it’s important to not use an informal register in your resolution, the most important part is your content, so focus on the clarification and specifics – worry about language after it’s chosen!</span></b></p>
+<p><span><strong>Finally, though this may be obvious, don’t leave it to the last minute!</strong>  This is a lengthy process, and your resolution will take various drafts before you’re pleased with it.  Considering only four resolutions are chosen across the three campuses, the odds are against you. However, if you are truly confident in your topic and proposed solution, then you have a higher chance than most.  Even if your resolution doesn’t get chosen, you still have the passing of notes to look forward to (a true highlight of the experience).</span></p>
+<p><span>If your resolution does get chosen, congratulations!  You are among the lucky few, however don’t slack off. Having frequent meetings with teachers will really benefit you in the long-run, so don’t hold off on persistent emailing.  Also, try not to leave your speech to the night before…although you probably will. It can be a stressful environment up on the front desk, but try to enjoy yourself. Remind yourself to breathe, be calm, and add a few sassy remarks now and again to assert your authority. </span></p>
+<p><span>Best of luck to you all!</span></p>

@@ -1,0 +1,21 @@
+---
+title: "Under the Night Sky 26/11-9/12"
+date: 2026-11-26
+writers:
+  - "Melanie McQuigg"
+sections:
+  - night
+summary: "As November slips into December the festive fairy lights start twinkling across town, the cosmos is refusing to take a"
+original: "https://thelachatupdate.com/2026/11/26/under-the-night-sky-26-11-9-12/"
+---
+
+<figure class="wp-block-image is-resized"><img alt="cluster of stars in the sky" loading="lazy" src="https://images.unsplash.com/photo-1475274047050-1d0c0975c63e?fm=jpg&amp;q=60&amp;w=3000&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D"/></figure>
+<p class="wp-block-paragraph">As November slips into December the festive fairy lights start twinkling across town, the cosmos is refusing to take a winter nap. Between late-night revision sessions and hunting down the first batch of seasonal treats, stepping outside for a quick look upward offers the ultimate study break. Over the next two weeks, the night sky will treat us to fiery planetary pairings, a razor-thin Crescent Moon meeting dazzling Venus, and a pitch-black New Moon night that sets the stage for winter’s brightest constellations. Wrap up in your warmest coat, grab a mug of something warm, and check out what is lighting up the skies !</p>
+<p class="wp-block-paragraph"><strong>Mars Meets the Heart of the Lion – 26th of November</strong></p>
+<p class="wp-block-paragraph">Kicking off this fortnight in the late – night sky, fiery Mars makes a strikingly close pass by Regulus, one of the brightest stars in the Leo constellation. As they rise in the east around midnight and climb high before dawn, the two cosmic beacons will be less than two degrees. Apart. This pairing is great to observe with the naked eye due to the sharp contrast between Regulus’ hot blue-white star that twinkles rapidly in Earth’s atmosphere and Mars’ steady unmistakable orange light. Even better, the amazing Jupiter will hang nearby in the same constellation, creating a glowing celestial trio to kick off the stargazing fortnight.</p>
+<p class="wp-block-paragraph"><strong>Last Quarter Moon and Darkening Evenings – 1st of December</strong></p>
+<p class="wp-block-paragraph">As the calendar flips to December, the Moon officially reaches its Last Quarter phase in the early morning hours. For stargazers, this marks the start of two wonderful moon-free evening skies. As the half-lit Moon won’t rise until about midnight, the early evening hours are left free and dark, making it the perfect time to spot Saturn shining steadily in the south or scan the winter constellations like Orion and Taurus as they climb into view. If you point a pair of binoculars at the Moon after midnight, the sharp shadows along its half-lit edge will reveal huge craters and seemingly never ending mountain ranges in amazing detail.</p>
+<p class="wp-block-paragraph"><strong>Crescent Moon and Sparkling Venus – 5th of December</strong></p>
+<p class="wp-block-paragraph">Early risers are in for an absolute treat this morning. Around 45 minutes to 1 hour before sunrise, look toward the southeastern horizon to view a delicate waning crescent Moon hanging right next to the bright beacon Venus. Shining at near peak brightness as the morning star, Venus will gleam like a diamond in the predawn sky, just a few degrees away from the slender lunar silver. This pairing is easy to spot with the naked eye, making it the ultimate morning surprise as long long as you have a semi-clear view of the horizon.</p>
+<p class="wp-block-paragraph"><strong>Pitch-Black New Moon Night – 9th of December</strong></p>
+<p class="wp-block-paragraph">Rounding out this fortnight, the Moon arrives at its New Moon phase, disappearing completely from the night sky. With zero lunar glare to wash out the darkness, the single best window will be created for deep-sky stargazing. Try to step away from any light pollution in the evening to see the winter Milky Way curving above, next to faint deep-sky treasures like the Orion Nebula and the sparkling Pleiades star cluster. This ultra-dark night also serves as the ideal warm-up act for the early shooting stars of the Geminid meteor shower, which will begin traversing across the heavens as the Moon disappears.</p>

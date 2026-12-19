@@ -1,0 +1,26 @@
+---
+title: "Should you buy the brand new iPhone 6s?"
+date: 2015-10-17
+writers: []
+sections:
+  - archive
+summary: "Is the new iPhone worth the extra money?"
+photo: "/media/articles/2015-10-17-should-you-buy-the-brand-new-iphone-6s.webp"
+tags:
+  - "apple"
+  - "iphone"
+original: "https://thelachatupdate.com/2015/10/17/should-you-buy-the-brand-new-iphone-6s/"
+---
+
+<p>As we all know, a new iPhone is released annually by the world’s most recognisable electronics companies, Apple. The brand new iPhone 6s and 6s plus are the most significant ‘S’ upgrades so far, with stunning 3D touch displays, faster touch ID and an impressive A9 processor. But the big question is: are these advanced features worth a staggering starting price of 759 CHF?</p>
+<p>Whether or not people <em>need</em>​ to upgrade depends a whole lot on whether you’re in a position to do so. Clearly, last years iPhones were marvelous, but I think that this year’s model clearly went beyond of what we can ‘reasonably’ expect from an iPhone.</p>
+<div class="jetpack-video-wrapper"><span class="embed-youtube"><iframe allowfullscreen="true" class="youtube-player" height="642" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-presentation allow-popups-to-escape-sandbox" src="https://www.youtube.com/embed/aBYWGjIzvyw?version=3&amp;rel=1&amp;showsearch=0&amp;showinfo=1&amp;iv_load_policy=1&amp;fs=1&amp;hl=en-US&amp;autohide=2&amp;wmode=transparent" title="YouTube video player" width="1140"></iframe></span></div>
+<p>To be 100% truthful, the new model will not be such a big difference if you’re already rocking an iPhone 6 or 6 Plus. The older models are probably perfectly useable and fast enough to provide you with comfortable and easy use. It’s going to take a few years before the 6 is unable to run the latest IOS apps and games. In my opinion, if you already have an iPhone 6, keep it. Don’t just get the 6s to be one of the <em>cool</em> kids at school with the new phone. Instead, save up for something you can really benefit from.</p>
+<p>In fact, as with most S models, there were no physical changes made on the phone, but looks isn’t everything. Right? The touch ID was significantly improved, and now you can literally tap the home button the lock screen for it to recognise your fingerprint, and unlock your phone with ease.</p>
+<figure aria-describedby="caption-attachment-2413" class="wp-caption aligncenter" id="attachment_2413"><a href="https://i0.wp.com/thelachatupdate.com/wp-content/uploads/2015/10/force.jpg?ssl=1" rel="noopener" target="_blank"><img alt="force" class="wp-image-2413" loading="lazy" src="https://thelachatupdate.com/wp-content/uploads/2015/10/force.jpg"/></a><figcaption class="wp-caption-text" id="caption-attachment-2413">iPhone 6s’ New ‘Force Touch’ Feature. Photo from cnet.com</figcaption></figure>
+<p>Another new feature included in these mobiles is the hotly anticipated ‘force touch’. This awaited feature is said to ‘revolutionise the way we use our phones’. But what does it actually do? Well, it gives you a whole new interface on your lock and home screen, giving you easier access to your phone. Furthermore, there are dozens of cool animations that can be reveled on your lock screen by just simply ‘force touching’ the display. From videos and media, the phone really does look like a beginning to a new generation, and all future iPhones will undoubtedly be shipping with this new feature.</p>
+<figure aria-describedby="caption-attachment-2412" class="wp-caption aligncenter" id="attachment_2412"><a href="https://i0.wp.com/thelachatupdate.com/wp-content/uploads/2015/10/4k.jpg?ssl=1" rel="noopener" target="_blank"><img alt="4k" class="wp-image-2412" loading="lazy" src="https://thelachatupdate.com/wp-content/uploads/2015/10/4k.jpg"/></a><figcaption class="wp-caption-text" id="caption-attachment-2412">iPhone 6s’ outstanding and revolutionary camera. Photo from petapixel.com</figcaption></figure>
+<p>In my opinion, the most significant improvement made by Apple has to be the camera quality. I personally use my smartphone for almost every photo I take, so a 12-megapixel sensor is tempting. Having said that, I’m already amazed by the photos the last year’s iPhone 6 takes regularly, and I’ve never heard any complaints, so this new sensor might not make much of a difference at all. The 6s is one of the earlier phones to be able to shoot in 4K, however Apple is still playing catchup with Samsung on the camera front.</p>
+<p>Although we have countless stunning aspects of the new iPhone, there a few quite surprising disadvantages. The new 6s and 6s Plus are ever so slightly thicker than the previous model, meaning that tight-fitting cases for the iPhone 6 and 6 plus will not fit for the new model. In addition, the battery has been reduced in size from the iPhone 6, however early adopters have said that the battery life is near identical to the iPhone 6 due to the new and more efficient A9 chip.</p>
+<hr/>
+<p><i><span>The views and opinions expressed in this article are those of the author(s) and are not necessarily endorsed by The Update</span></i><span>. </span><i><span>We encourage anyone who would like to send an opinion piece to sign up in the join us section of the website.</span></i></p>

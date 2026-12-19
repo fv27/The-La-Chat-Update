@@ -1,0 +1,6 @@
+// Cloudflare settings: after `npm run build`, the website in dist/ is published as it is.
+{
+  "name": "la-chat-update-provisional",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist", "not_found_handling": "single-page-application" }
+}
